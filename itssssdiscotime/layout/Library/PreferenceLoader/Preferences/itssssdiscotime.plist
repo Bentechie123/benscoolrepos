@@ -33,6 +33,43 @@
             <key>PostNotification</key>
             <string>com.techieben.itssssdiscotime/prefschanged</string>
         </dict>
+
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Music</string>
+            <key>footerText</key>
+            <string>Plays songs from your Music app whenever the disco turns on, including after a respring. Turning the disco off pauses the music it started. If something is already playing, it keeps playing that.</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <false/>
+            <key>defaults</key>
+            <string>com.techieben.itssssdiscotime</string>
+            <key>key</key>
+            <string>playMusic</string>
+            <key>label</key>
+            <string>Play Music</string>
+            <key>PostNotification</key>
+            <string>com.techieben.itssssdiscotime/prefschanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.techieben.itssssdiscotime</string>
+            <key>key</key>
+            <string>shuffleMusic</string>
+            <key>label</key>
+            <string>Shuffle</string>
+            <key>PostNotification</key>
+            <string>com.techieben.itssssdiscotime/prefschanged</string>
+        </dict>
     </array>
     <key>title</key>
     <string>Itssssdiscotime</string>

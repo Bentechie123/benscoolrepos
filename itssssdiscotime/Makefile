@@ -11,7 +11,7 @@ TWEAK_NAME = itssssdiscotime
 
 itssssdiscotime_FILES = Tweak.x
 itssssdiscotime_CFLAGS = -fobjc-arc
-itssssdiscotime_FRAMEWORKS = UIKit
+itssssdiscotime_FRAMEWORKS = UIKit MediaPlayer
 # The 10.3 SDK's libobjc stub omits objc_msgSend_stret, which armv7 uses for
 # struct returns like UIScreen.bounds. The device's libobjc has it, so look it up at load time.
 itssssdiscotime_LDFLAGS = -Wl,-U,_objc_msgSend_stret
