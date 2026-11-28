@@ -1,23 +1,40 @@
 // itssssdiscotime - flashes random colors over the whole screen.
 // The "Enable Disco" switch in Settings turns it on and off without a respring.
+// With "Play Music" on, it also plays songs from the Music app while the disco is on.
 
 #import <UIKit/UIKit.h>
+#import <MediaPlayer/MediaPlayer.h>
 
 #define PREFS_DOMAIN CFSTR("com.techieben.itssssdiscotime")
 #define PREFS_CHANGED CFSTR("com.techieben.itssssdiscotime/prefschanged")
 
 static BOOL discoEnabled = YES;
+static BOOL playMusic = NO;
+static BOOL shuffleMusic = YES;
 static BOOL springBoardReady = NO;
 static UIWindow *discoWindow = nil;
 static NSTimer *discoTimer = nil;
+
+// What the music side was last told to do, so we only start or stop music when
+// something actually changes (not every time any setting is touched).
+static BOOL musicWanted = NO;
+// YES while music is playing because the disco started it. We only pause music we started.
+static BOOL musicStartedByDisco = NO;
+
+static BOOL boolPref(CFStringRef key, BOOL fallback) {
+    CFPropertyListRef value = CFPreferencesCopyAppValue(key, PREFS_DOMAIN);
+    BOOL result = value ? [(__bridge id)value boolValue] : fallback;
+    if (value) CFRelease(value);
+    return result;
+}
 
 static void loadPrefs(void) {
     // CFPreferences works on every iOS version; reading the .plist file directly
     // can return stale values on iOS 8+ because cfprefsd caches them.
     CFPreferencesAppSynchronize(PREFS_DOMAIN);
-    CFPropertyListRef value = CFPreferencesCopyAppValue(CFSTR("enabled"), PREFS_DOMAIN);
-    discoEnabled = value ? [(__bridge id)value boolValue] : YES;
-    if (value) CFRelease(value);
+    discoEnabled = boolPref(CFSTR("enabled"), YES);
+    playMusic = boolPref(CFSTR("playMusic"), NO);
+    shuffleMusic = boolPref(CFSTR("shuffleMusic"), YES);
 }
 
 // NSTimer needs an object target, so this small class does the color changes.
@@ -69,19 +86,67 @@ static void stopDisco(void) {
     discoWindow.hidden = YES;
 }
 
-static void applyPrefs(void) {
+// The shared Music app player. iOS 8+ calls it systemMusicPlayer; iOS 5-7 only
+// have iPodMusicPlayer (still present, but deprecated, on 8-10).
+static MPMusicPlayerController *musicPlayer(void) {
+    Class cls = [MPMusicPlayerController class];
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#pragma clang diagnostic ignored "-Wunguarded-availability"
+    if ([cls respondsToSelector:@selector(systemMusicPlayer)]) return [cls systemMusicPlayer];
+    return [cls iPodMusicPlayer];
+#pragma clang diagnostic pop
+}
+
+static void startMusic(void) {
+    MPMusicPlayerController *player = musicPlayer();
+    // Already playing something? Leave it alone rather than switching songs.
+    if (player.playbackState == MPMusicPlaybackStatePlaying) return;
+    // Nothing queued yet: queue every song in the library.
+    if (!player.nowPlayingItem) [player setQueueWithQuery:[MPMediaQuery songsQuery]];
+    player.shuffleMode = shuffleMusic ? MPMusicShuffleModeSongs : MPMusicShuffleModeOff;
+    [player play];
+    musicStartedByDisco = YES;
+}
+
+static void stopMusic(void) {
+    if (!musicStartedByDisco) return;
+    musicStartedByDisco = NO;
+    MPMusicPlayerController *player = musicPlayer();
+    if (player.playbackState == MPMusicPlaybackStatePlaying) [player pause];
+}
+
+// atLaunch: SpringBoard just started, so give the media system a moment first.
+static void applyPrefs(BOOL atLaunch) {
     if (!springBoardReady) return;
     if (discoEnabled) {
         startDisco();
     } else {
         stopDisco();
     }
+
+    BOOL wantMusic = discoEnabled && playMusic;
+    if (wantMusic && !musicWanted) {
+        if (atLaunch) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                if (musicWanted) startMusic();
+            });
+        } else {
+            startMusic();
+        }
+    } else if (!wantMusic && musicWanted) {
+        stopMusic();
+    } else if (wantMusic && musicStartedByDisco) {
+        // Only the Shuffle switch changed: update it on the music that's playing.
+        musicPlayer().shuffleMode = shuffleMusic ? MPMusicShuffleModeSongs : MPMusicShuffleModeOff;
+    }
+    musicWanted = wantMusic;
 }
 
 static void prefsChanged(CFNotificationCenterRef center, void *observer, CFStringRef name,
                          const void *object, CFDictionaryRef userInfo) {
     loadPrefs();
-    dispatch_async(dispatch_get_main_queue(), ^{ applyPrefs(); });
+    dispatch_async(dispatch_get_main_queue(), ^{ applyPrefs(NO); });
 }
 
 %hook SpringBoard
@@ -89,7 +154,7 @@ static void prefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
 - (void)applicationDidFinishLaunching:(id)application {
     %orig;
     springBoardReady = YES;
-    dispatch_async(dispatch_get_main_queue(), ^{ applyPrefs(); });
+    dispatch_async(dispatch_get_main_queue(), ^{ applyPrefs(YES); });
 }
 
 %end
