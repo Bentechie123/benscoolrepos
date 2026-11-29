@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>title</key>
+    <string>Ben's Renamer</string>
+    <key>items</key>
+    <array>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>footerText</key>
+            <string>Type an app's name as it shows on your home screen, then the name you want. Tap Apply at the bottom to see the new names.</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>label</key>
+            <string>Enabled</string>
+            <key>key</key>
+            <string>enabled</string>
+            <key>default</key>
+            <true/>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 1</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>e.g. Camera</string>
+            <key>key</key>
+            <string>from1</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>e.g. poop</string>
+            <key>key</key>
+            <string>to1</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 2</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>App name</string>
+            <key>key</key>
+            <string>from2</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>New name</string>
+            <key>key</key>
+            <string>to2</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 3</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>App name</string>
+            <key>key</key>
+            <string>from3</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>New name</string>
+            <key>key</key>
+            <string>to3</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 4</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>App name</string>
+            <key>key</key>
+            <string>from4</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>New name</string>
+            <key>key</key>
+            <string>to4</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 5</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>App name</string>
+            <key>key</key>
+            <string>from5</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>New name</string>
+            <key>key</key>
+            <string>to5</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 6</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>App name</string>
+            <key>key</key>
+            <string>from6</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>New name</string>
+            <key>key</key>
+            <string>to6</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 7</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>App name</string>
+            <key>key</key>
+            <string>from7</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>New name</string>
+            <key>key</key>
+            <string>to7</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>Rename 8</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>App</string>
+            <key>placeholder</key>
+            <string>App name</string>
+            <key>key</key>
+            <string>from8</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSEditTextCell</string>
+            <key>label</key>
+            <string>New name</string>
+            <key>placeholder</key>
+            <string>New name</string>
+            <key>key</key>
+            <string>to8</string>
+            <key>default</key>
+            <string></string>
+            <key>defaults</key>
+            <string>com.techieben.bensrenamer</string>
+            <key>PostNotification</key>
+            <string>com.techieben.bensrenamer/prefschanged</string>
+            <key>noAutoCorrect</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>footerText</key>
+            <string>Restarts the home screen (a respring) so every icon shows its new name. The screen goes black for a few seconds. To undo a rename, clear both boxes and tap Apply again.</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSButtonCell</string>
+            <key>label</key>
+            <string>Apply (Respring)</string>
+            <key>action</key>
+            <string>applyAndRespring</string>
+        </dict>
+    </array>
+</dict>
+</plist>

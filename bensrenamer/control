@@ -1,0 +1,9 @@
+Package: com.techieben.bensrenamer
+Name: Ben's Renamer
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: Give your home screen apps your own names. Set them up in Settings > Ben's Renamer.
+Maintainer: techieben
+Author: techieben
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 5.0)
