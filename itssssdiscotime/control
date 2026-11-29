@@ -1,6 +1,6 @@
 Package: com.techieben.itssssdiscotime
 Name: itssssdiscotime
-Version: 0.0.3
+Version: 0.0.4
 Architecture: iphoneos-arm
 Description: Turn your screen into a disco! Flashing rainbow colors take over your screen, and it can play your music too.
 Maintainer: techieben

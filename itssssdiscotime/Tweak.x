@@ -9,6 +9,7 @@
 #define PREFS_CHANGED CFSTR("com.techieben.itssssdiscotime/prefschanged")
 
 static BOOL discoEnabled = YES;
+static BOOL overApps = NO;
 static BOOL playMusic = NO;
 static BOOL shuffleMusic = YES;
 static BOOL springBoardReady = NO;
@@ -33,9 +34,35 @@ static void loadPrefs(void) {
     // can return stale values on iOS 8+ because cfprefsd caches them.
     CFPreferencesAppSynchronize(PREFS_DOMAIN);
     discoEnabled = boolPref(CFSTR("enabled"), YES);
+    overApps = boolPref(CFSTR("overApps"), NO);
     playMusic = boolPref(CFSTR("playMusic"), NO);
     shuffleMusic = boolPref(CFSTR("shuffleMusic"), YES);
 }
+
+// Private SpringBoard method (iOS 5-10): the app on screen, or nil on the
+// home screen / lock screen.
+@interface UIApplication (DiscoPrivate)
+- (id)_accessibilityFrontMostApplication;
+@end
+
+static BOOL appIsOpen(void) {
+    UIApplication *springBoard = [UIApplication sharedApplication];
+    if (![springBoard respondsToSelector:@selector(_accessibilityFrontMostApplication)]) return NO;
+    return [springBoard _accessibilityFrontMostApplication] != nil;
+}
+
+// Since iOS 6, touches are routed by whichever window is on top, even across
+// apps. A SpringBoard window over an open app swallows every tap, which made
+// apps look frozen. _ignoresHitTest (private UIWindow method) asks the system
+// to skip this window when routing touches, so they reach the app underneath.
+@interface DiscoWindow : UIWindow
+@end
+
+@implementation DiscoWindow
+- (BOOL)_ignoresHitTest {
+    return YES;
+}
+@end
 
 // NSTimer needs an object target, so this small class does the color changes.
 @interface DiscoTicker : NSObject
@@ -52,6 +79,12 @@ static void loadPrefs(void) {
 }
 
 - (void)tick:(NSTimer *)timer {
+    // Unless "Show Over Apps" is on, only show the disco on the home screen and
+    // lock screen, so it can never sit on top of an app.
+    BOOL hide = !overApps && appIsOpen();
+    if (discoWindow.hidden != hide) discoWindow.hidden = hide;
+    if (hide) return;
+
     CGFloat r = arc4random_uniform(256) / 255.0;
     CGFloat g = arc4random_uniform(256) / 255.0;
     CGFloat b = arc4random_uniform(256) / 255.0;
@@ -63,12 +96,12 @@ static void startDisco(void) {
     if (!discoWindow) {
         // A window of our own sits above everything and covers the whole screen,
         // so we don't depend on SpringBoard's keyWindow existing yet.
-        discoWindow = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+        discoWindow = [[DiscoWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
         discoWindow.windowLevel = UIWindowLevelStatusBar + 100;
         discoWindow.userInteractionEnabled = NO; // touches pass through to the screen below
         discoWindow.alpha = 0.3;
     }
-    discoWindow.hidden = NO;
+    discoWindow.hidden = !overApps && appIsOpen();
 
     if (!discoTimer) {
         discoTimer = [NSTimer scheduledTimerWithTimeInterval:0.1

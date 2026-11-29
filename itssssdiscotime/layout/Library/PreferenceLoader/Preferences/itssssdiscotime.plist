@@ -17,7 +17,7 @@
             <key>label</key>
             <string>Itssssdiscotime</string>
             <key>footerText</key>
-            <string>Flashes rainbow colors over your screen. Changes apply right away, no respring needed.</string>
+            <string>Flashes rainbow colors on your home screen and lock screen. Changes apply right away, no respring needed.</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -30,6 +30,27 @@
             <string>enabled</string>
             <key>label</key>
             <string>Enable Disco</string>
+            <key>PostNotification</key>
+            <string>com.techieben.itssssdiscotime/prefschanged</string>
+        </dict>
+
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>footerText</key>
+            <string>Experimental: also flash colors on top of apps. If apps stop responding to taps, turn the phone off, turn it back on while holding Volume Up, then turn this off.</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSwitchCell</string>
+            <key>default</key>
+            <false/>
+            <key>defaults</key>
+            <string>com.techieben.itssssdiscotime</string>
+            <key>key</key>
+            <string>overApps</string>
+            <key>label</key>
+            <string>Show Over Apps</string>
             <key>PostNotification</key>
             <string>com.techieben.itssssdiscotime/prefschanged</string>
         </dict>
